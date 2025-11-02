@@ -1,12 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { describePromisesRegistry } from "../runner/index.js"; // ← Changer l'import
-import type { DescribeReport, TestReport } from "../types/report.type.js";
+import type { DescribeReport } from "../types/report.type.js";
 import type { Status } from "../types/status.type.js";
 import type { TestCase } from "../types/test.type.js";
 import { logEvolving } from "../utils/log-evolving.helper.js";
 
 const tests: TestCase[] = [];
-const testReports: TestReport[] = [];
 
 let describeReport: DescribeReport;
 
@@ -31,9 +30,6 @@ export async function describe(description: string, fn: () => void | Promise<voi
     status: "running",
   };
 
-  // reset per-run reports to avoid accumulation across multiple describe calls
-  testReports.length = 0;
-
   console.log(describeReport.description);
 
   // Describe promise
@@ -48,17 +44,11 @@ export async function describe(description: string, fn: () => void | Promise<voi
         // test starting
 
         try {
-          testReports.push({
-            test,
-            description: test.description,
-            status: "running",
-          });
+      
 
           await Promise.resolve(test.fn());
 
-          editReport({ isTest: true, uuid: test.uuid, status: "passed" });
           editReport({
-            isDescribe: true,
             uuid: test.uuid,
             nbPassed: true,
             nbFailed: false,
@@ -71,9 +61,7 @@ export async function describe(description: string, fn: () => void | Promise<voi
           });
         } catch {
           currentTestDescription = test.description;
-          editReport({ isTest: true, uuid: test.uuid, status: "failed" });
           editReport({
-            isDescribe: true,
             uuid: test.uuid,
             nbPassed: false,
             nbFailed: true,
@@ -119,34 +107,13 @@ export async function describe(description: string, fn: () => void | Promise<voi
  */
 function editReport(
   params:
-    | {
-        isTest: true;
-        uuid: string;
-        status: "passed" | "failed";
-      }
-    | {
-        isDescribe: true;
+     {
         uuid: string;
         nbPassed?: boolean;
         nbFailed?: boolean;
         status?: Status;
       },
 ) {
-  /**
-   * If the report is a test, edit the test report
-   */
-  if ("isTest" in params) {
-    const report = testReports.find((report) => report.test.uuid === params.uuid);
-
-    if (!report) {
-      throw new Error(`Report with uuid ${params.uuid} not found`);
-    }
-
-    report.status = params.status;
-  } else if ("isDescribe" in params) {
-    /**
-     * If the report is a describe, edit the describe report
-     */
     describeReport.nbPassed += params.nbPassed ? 1 : 0;
     describeReport.nbFailed += params.nbFailed ? 1 : 0;
 
@@ -154,7 +121,7 @@ function editReport(
     if (params.status) {
       describeReport.status = params.status;
     }
-  }
+  
 }
 
 export { expect } from "../expect/index.js";
