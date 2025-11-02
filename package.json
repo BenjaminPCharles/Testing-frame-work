@@ -1,0 +1,48 @@
+{
+  "name": "testing-frame-work",
+  "version": "1.0.0",
+  "description": "Testing framework inspired by Jest",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "test-framework": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node dist/test.js",
+    "dev": "pnpm build && pnpm test",
+    "clean": "rm -rf dist/",
+    "watch": "tsc --watch",
+    "lint": "biome lint .",
+    "lint:fix": "biome check . --write",
+    "prepublishOnly": "pnpm build"
+  },
+  "keywords": [
+    "testing",
+    "framework",
+    "jest",
+    "typescript"
+  ],
+  "author": "Benjamin Charles",
+  "license": "ISC",
+  "packageManager": "pnpm@10.9.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.6",
+    "@types/node": "^24.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "glob": "^11.0.3",
+    "tsx": "^4.7.0"
+  }
+}

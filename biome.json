@@ -1,0 +1,28 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.3.1/schema.json",
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 100
+  },
+  "linter": {
+    "rules": {
+      "recommended": true,
+      "style": {
+        "useSingleVarDeclarator": "error"
+      },
+      "suspicious": {
+        "noShadowRestrictedNames": "error",
+        "noDoubleEquals": "error"
+      },
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "off"
+      }
+    }
+  },
+  "files": {
+    "includes": ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}"]
+  }
+}

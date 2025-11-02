@@ -1,0 +1,8 @@
+src/
+*.ts
+!*.d.ts
+tsconfig.json
+biome.json
+.gitignore
+node_modules/
+README.md
